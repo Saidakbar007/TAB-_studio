@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru" data-tone="light">
+<head>
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!localStorage.molariaMotion)document.documentElement.classList.add('calm')}catch{document.documentElement.classList.add('calm')}</script>
+<meta charset="utf-8">
+<title>Molaria, демо стоматологии</title>
+<meta name="claude:search" content="Демо-сайт вымышленной стоматологии Molaria: фотореалистичный зуб раскрывается при прокрутке, показывает лечение кариеса, имплантацию и отбеливание. Ниже цены, запись к врачу и живой показ Telegram-бота с двух сторон, пациента и администратора. Dental clinic landing page demo, 3D tooth, online booking, тёмная кинематографичная студия с винным и розовым цветом.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт стоматологии с 3D-моделью зуба и записью через Telegram-бота.">
+<link rel="preload" as="image" href="img/r/a110.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#ffc3cf;--rose:#ff8ba5;--wine:#35081b;--blue:#c9244f;--milk:#f1eeec;--night:#0d0408;--ink:#35081b;--soft:#7d4258;--line:#35081b24}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--milk);color:var(--ink);font:400 17px/1.5 Geologica,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(42px,6.3vw,92px)}
+h2{font-size:clamp(34px,4.6vw,64px)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+a{color:inherit}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+[tabindex='-1']{outline:0!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[data-tone=dark] #rail :focus-visible,[data-tone=dark] #story :focus-visible,.bot :focus-visible{outline-color:#fff}
+.w{padding-inline:max(5vw,18px);max-width:1440px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:99px;background:var(--rose);color:var(--wine);font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn[hidden]{display:none}.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.alt{background:#fff;color:var(--wine)}
+#tk+.ft .btn:hover{background:#fff}
+.btn:disabled{background:#35081b1f;color:#35081b99;cursor:default;transform:none}
+
+header{position:fixed;inset:0 0 auto;z-index:20;color:var(--wine);transition:color .3s,background .3s}
+header .w{display:flex;align-items:center;gap:26px;height:76px}
+[data-tone=dark] header{color:#fff}
+header.solid{background:var(--milk);color:var(--wine)!important;box-shadow:0 1px 0 var(--line)}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.05em;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:24px}header nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;border:1.5px solid currentColor;border-radius:99px;padding:3px}
+.lang button{min-width:42px;height:36px;border-radius:99px;font-size:14px;font-weight:600}
+.lang [aria-pressed=true]{background:var(--wine);color:#fff}[data-tone=dark] header:not(.solid) .lang [aria-pressed=true]{background:#fff;color:var(--wine)}
+header .btn{min-height:46px;padding:8px 22px;font-size:16px}
+
+#story{position:relative;background:var(--night);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.st{position:relative;height:210vh;z-index:2;color:#fff}.st.lt{color:var(--wine)}
+#top{height:150vh}
+#top .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;padding-bottom:clamp(24px,4.5vh,48px);gap:26px 34vw}
+#top h1{font-size:clamp(28px,2.7vw,42px);line-height:1.06;letter-spacing:-.03em}
+#top .l{grid-row:2;display:grid;gap:18px;justify-items:start}#top .rr{grid-row:2;justify-self:end;display:grid;gap:16px;max-width:380px}#top .pin p{font-size:17px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw a{display:grid;gap:4px;justify-items:center;text-align:center;text-decoration:none;font-size:14px;font-weight:500;border-radius:20px;background:#ffffff12;padding:10px 6px 11px;transition:background .2s,transform .2s}.sw a:hover{background:#ffffff26;transform:translateY(-3px)}
+.sw img{height:74px;width:100%;object-fit:contain}
+#glow{position:fixed;inset:0 -45vw;z-index:0;overflow:hidden;pointer-events:none;--g:255,92,128}
+#glow i{position:absolute;left:50%;top:44%;width:120vmax;height:120vmax;margin:-60vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--g),.42),rgba(var(--g),.13) 42%,transparent 72%);will-change:transform}
+#glow i+i{width:70vmax;height:46vmax;margin:-23vmax -35vmax;background:radial-gradient(closest-side,rgba(var(--g),.3),transparent);animation:haze 13s ease-in-out infinite alternate}
+#glow i+i+i{animation:haze 17s ease-in-out -6s infinite alternate-reverse}
+@keyframes haze{from{transform:translate(-34%,26%) rotate(-14deg)}to{transform:translate(30%,-20%) rotate(12deg) scale(1.25)}}
+#words{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;font-weight:800;letter-spacing:-.065em;line-height:.8;white-space:nowrap}
+#words span{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;opacity:0;will-change:transform,opacity}
+#words span:first-child{font-size:25.5vw;color:#ffe9ec;opacity:1}#words span+span{font-size:21vw}
+#words i{display:inline-block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(60%) ;opacity:0}}#impl{height:330vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;width:100%}
+.pin>*{max-width:min(560px,44vw)}
+.pin p{font-size:19px;line-height:1.5}
+.pin .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.price{font-size:clamp(24px,2.4vw,34px)!important;font-weight:600;letter-spacing:-.02em;line-height:1.15!important}
+.demo{font-size:14px!important;opacity:.85}
+.tag{position:fixed;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;color:var(--wine);font-size:15px;font-weight:600}
+.tag.on{opacity:1}
+.tag i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff55}
+.tag b{position:absolute;top:-16px;right:22px;background:#fff;border-radius:99px;padding:4px 13px;white-space:nowrap;font-weight:600}
+.tag b::after{content:"";position:absolute;left:100%;top:50%;width:18px;border-top:2px solid #fff}
+.tag.r b{right:auto;left:22px}.tag.r b::after{left:auto;right:100%}
+#poster{position:absolute;right:50%;transform:translateX(50%);top:14vh;height:72vh;width:auto;max-width:none;z-index:1;pointer-events:none;opacity:0;animation:po .5s 4s forwards}.gl #poster{display:none}@keyframes po{to{opacity:1}}
+.shade{width:min(440px,100%);display:grid;gap:12px}
+.shade label{font-weight:600}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#cfa65f,#eed9a8,#fff)}
+input[type=range]::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,#cfa65f,#eed9a8,#fff)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-11px;border-radius:50%;background:var(--blue);border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--blue);border:4px solid #fff}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+
+main>section{overflow-x:clip;position:relative;z-index:5}
+.sec{padding-block:clamp(72px,9vw,140px);background:var(--milk)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 6vw;align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+.head p{max-width:46ch;color:var(--soft)}
+.sv{border-top:2px solid var(--wine)}
+.sv li{border-bottom:1px solid var(--line)}
+.sv button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto 48px;gap:8px 28px;align-items:center;width:100%;padding:22px 0;text-align:left;transition:padding .25s,background .25s}
+.sv button:hover{background:var(--pink);padding-inline:22px}
+.sv span{color:var(--soft)}.sv button:hover span{color:var(--wine)}
+.sv b{font-weight:600;font-size:20px;white-space:nowrap;letter-spacing:-.02em}
+.sv svg{width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;padding:12px}.sv button:hover svg{background:var(--blue)}
+
+.band{height:min(92vh,860px);overflow:hidden;display:flex;align-items:flex-end;color:#fff;background:var(--night)}
+.band img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;object-position:24% 50%;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 2%,#0d0408b8 32%,#0d040826 70%,#0d040800)}
+.band .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vw,80px)}.band h2{max-width:15ch}
+.docs{background:var(--night);color:#fff}
+.docs ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.docs li{background:#250b17;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.docs img{display:block;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.docs li:hover img{transform:scale(1.045)}
+.docs li div{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.docs h3{font-size:26px}.docs p{color:#eec4cf}.docs button{margin-top:auto;align-self:start;min-height:48px;font-weight:600;color:var(--rose);text-decoration:underline;text-underline-offset:5px}
+.docs :focus-visible{outline-color:#fff}
+
+.bk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+fieldset{border:0;margin:0 0 34px;padding:0}legend{font-weight:600;font-size:20px;letter-spacing:-.015em;padding:0;margin-bottom:14px}
+.ch{display:flex;flex-wrap:wrap;gap:9px}
+.ch button{min-height:48px;padding:8px 19px;border-radius:99px;border:1.5px solid #35081b40;font-weight:500;text-align:left}
+.ch button:hover{border-color:var(--wine)}
+.ch [aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:68px;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.days button{height:86px;padding:0;border-radius:20px;text-align:center;line-height:1.15;font-size:14px;scroll-snap-align:start}
+.days b{display:block;font-size:25px;font-weight:600;letter-spacing:-.03em}.days button:disabled{opacity:.4;cursor:default;border-style:dashed}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.tm button{padding:0;text-align:center;font-variant-numeric:tabular-nums}
+.tm button:disabled{text-decoration:line-through;opacity:.42;cursor:default;border-color:transparent}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fl label{display:grid;gap:7px;font-size:15px;font-weight:500}
+.fl input{height:56px;border-radius:18px;border:1.5px solid #35081b40;background:#fff;padding:0 18px;font-size:17px;width:100%}
+.fl input[aria-invalid=true]{border-color:#d3002f;box-shadow:0 0 0 3px #d3002f22}
+.err{color:#b80029;font-weight:500;min-height:1.5em;margin-top:8px;font-size:15px}
+.tk{position:sticky;top:100px;color:#fff;background:var(--wine);border-radius:32px;padding:30px;display:grid;gap:20px;
+ -webkit-mask:radial-gradient(circle 13px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat}
+.tk dl{display:grid;gap:14px;padding-bottom:26px}.tk dt{font-size:14px;color:#f0b5c3}.tk dd{font-weight:600;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.tk dd{overflow-wrap:anywhere}.tk .big{font-size:clamp(28px,8vw,36px);letter-spacing:-.04em;line-height:1.05}
+.tk .ft{border-top:2px dashed #ffffff55;padding-top:26px;height:98px;display:grid}
+
+.bot{background:#3d0a1f;color:#fff}.bot .head p{color:#f6cdd6}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(230px,.72fr);gap:clamp(18px,3vw,44px);align-items:start}
+.ph{background:#0d0712;border-radius:46px;padding:11px;max-width:410px;width:100%;margin-inline:auto}
+.ph>div{border-radius:36px;overflow:hidden;background:#ffdbe3;height:620px;display:flex;flex-direction:column;color:#1f0a14}
+.ph.ad>div{background:#e6e2e0}
+.ph header,.pt{position:static;display:flex;gap:11px;align-items:center;background:#fff;padding:14px 18px;line-height:1.2}
+.pt i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font:800 19px Geologica,sans-serif;color:var(--wine)}
+.ad .pt i{background:var(--wine);color:#fff}.pt b{display:block;font-weight:600;font-size:16px}.pt small{font-size:13px;color:#6b5a63}
+.log{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;font-size:15px;line-height:1.4;scrollbar-width:none}
+.m{max-width:88%;align-self:flex-start;animation:in .28s both}.m p{background:#fff;border-radius:18px 18px 18px 5px;padding:9px 13px;white-space:pre-line;overflow-wrap:anywhere}
+.m.me{align-self:flex-end}.m.me p{background:var(--wine);color:#fff;border-radius:18px 18px 5px 18px}.ad .m.me p{background:var(--blue)}
+.m.sys{align-self:center;max-width:100%;font-size:13px;font-weight:600;background:#00000014;border-radius:99px;padding:4px 13px;text-align:center}
+.kb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:5px}
+.kb button{grid-column:span 6;min-height:44px;border-radius:13px;background:#35081bcc;color:#fff;font-size:14px;font-weight:500;padding:6px 8px;line-height:1.2}.ad .kb button{background:#8f1f42}
+.kb.c2 button{grid-column:span 3}.kb.c3 button{grid-column:span 2}.kb button:hover{filter:brightness(1.2)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ctl{display:grid;gap:14px;align-self:center}.ctl ol{display:grid;gap:10px}
+.ctl button{width:100%;min-height:62px;border-radius:20px;border:1.5px solid #ffffff80;text-align:left;padding:11px 18px;font-weight:600;line-height:1.25}
+.ctl button small{display:block;font-weight:400;font-size:14px;color:#f6cdd6}
+.ctl button:hover:not(:disabled){background:#ffffff22}.ctl button:disabled{opacity:.5;cursor:default}
+.ctl [aria-pressed=true]{background:#fff!important;color:var(--wine);opacity:1!important}.ctl [aria-pressed=true] small{color:var(--soft)}
+.ctl p{font-size:15px;color:#f6cdd6}
+
+footer{overflow:clip;position:relative;z-index:5;background:var(--night);color:#fff;padding-block:clamp(60px,7vw,110px) 0}
+.ft3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px 5vw;margin:44px 0 60px}.ft3 p{color:#ffd4dd}.ft3 h3{margin-bottom:8px}
+.fin{border-top:1px solid #ffffff33;padding-top:22px;font-size:15px;color:#ffd4dd;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+
+@media(max-width:1080px){header nav{display:none}.sim{grid-template-columns:1fr 1fr}.ctl{grid-column:1/-1;order:-1}.ctl ol{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){
+ .pin{justify-content:flex-end;padding-bottom:34px;gap:15px}.pin>*,#top .x{max-width:560px}.pin p{font-size:17px;line-height:1.42}
+ #top .row{gap:8px;flex-wrap:nowrap}#top .row .btn{flex:0 1 auto;padding-inline:14px;font-size:15px;line-height:1.15;text-align:center;white-space:normal}
+ .st h2{font-size:clamp(31px,8.4vw,48px)}h1{font-size:clamp(38px,10.6vw,64px)}
+ #top .pin{display:flex;align-items:flex-start;gap:16px}#top .rr{justify-self:auto;width:100%;max-width:560px;gap:12px}#top .l{gap:12px}#words span{top:27%!important}.sw img{height:52px}
+ #poster{right:50%;transform:translateX(50%);top:9vh;height:44vh}
+ .head,.bk{grid-template-columns:minmax(0,1fr)}.tk{position:relative;top:0}
+ .sv button{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}.sv b{font-size:17px}.sv span{grid-row:2}.sv svg{grid-column:2;grid-row:2;justify-self:end;width:40px;height:40px}
+ .docs ul{grid-template-columns:minmax(0,1fr)}.docs li div{padding:20px}.docs h3{font-size:22px}
+ .ft3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+ header .w{height:66px;gap:8px}.logo{font-size:22px}header .btn{min-height:44px;padding:8px 13px;font-size:14px}.lang{padding:2px}.lang button{min-width:35px;height:38px;font-size:13px}.fl{grid-template-columns:minmax(0,1fr)}
+ .sim{grid-template-columns:minmax(0,1fr);gap:26px}.ph>div{height:520px}.ctl{order:0}.ctl ol{grid-template-columns:minmax(0,1fr)}
+ .tag{font-size:13px}.tag b{padding:3px 10px;top:-13px;right:16px}.tag.r b{left:16px}.tag b::after{width:12px}
+}
+@media(max-height:640px){.pin{gap:12px}.pin p{font-size:16px}}
+.calm *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.calm .btn:hover,.calm .sw a:hover,.calm .docs li:hover img{transform:none}
+
+/* меню на телефоне и планшете */
+#burger{display:none;position:relative;width:44px;height:44px;margin-right:-8px;flex:none}
+#burger i{position:absolute;left:9px;width:26px;height:2.5px;border-radius:2px;background:currentColor;top:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#burger i+i{top:26px}
+.open #burger i{transform:translateY(5px) rotate(45deg)}.open #burger i+i{transform:translateY(-5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:19;background:var(--wine);color:#fff;padding:92px max(5vw,18px) 28px;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
+.open #menu{visibility:visible;clip-path:inset(0);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility 0s}
+#menu nav{display:flex;flex-direction:column;min-height:100%}#menu nav>a:not(.btn){font-size:clamp(30px,8.6vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.1;text-decoration:none;padding:11px 0}
+#menu .sub{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}#menu .sub a{padding:11px 18px;border-radius:99px;background:#ffffff1c;text-decoration:none;font-weight:500}#menu .btn{margin-top:auto}
+#menu :focus-visible{outline-color:#fff}
+.open{overflow:hidden}.open header{background:none!important;color:#fff!important;box-shadow:none!important}.open header .lang [aria-pressed=true]{background:#fff!important;color:var(--wine)!important}
+@media(min-width:861px){#top .row{flex-wrap:nowrap}#top .row .btn{padding-inline:20px;white-space:nowrap}}
+
+/* переходы */
+#veil{position:fixed;inset:-14vh 0;z-index:40;background:var(--wine);color:var(--pink);display:grid;place-items:center;visibility:hidden;transform:translateY(100%);border-radius:50% 50% 0 0/14vh 14vh 0 0}
+#veil b{font-weight:800;font-size:clamp(40px,9vw,150px);letter-spacing:-.055em;line-height:1;text-align:center;padding:0 6vw;max-width:16ch;text-wrap:balance}
+#veil.in{visibility:visible;animation:vin .6s cubic-bezier(.7,0,.2,1) both}#veil.in b{animation:vb .6s .12s cubic-bezier(.2,.8,.2,1) both}
+#veil.out{visibility:visible;border-radius:0 0 50% 50%/0 0 14vh 14vh;animation:vout .7s cubic-bezier(.7,0,.2,1) both}#veil.out b{animation:vbo .45s both}
+@keyframes vin{from{transform:translateY(100%)}to{transform:none}}@keyframes vout{from{transform:none}to{transform:translateY(-100%)}}
+@keyframes vb{from{transform:translateY(90px);opacity:0}}@keyframes vbo{to{transform:translateY(-60px);opacity:0}}
+.calm #veil{transform:none;border-radius:0}.calm #veil.in{animation:fi .25s both!important}.calm #veil.out{animation:fo .25s both!important}@keyframes fi{from{opacity:0}}@keyframes fo{to{opacity:0}}
+#rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:6;display:grid;gap:4px;color:#fff;transition:opacity .3s,visibility .3s}
+[data-tone=light] #rail{color:var(--wine)}#rail.off{opacity:0;visibility:hidden}
+#rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:36px;padding-inline:8px;text-decoration:none;font-size:14px;font-weight:600}
+#rail span{opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s}#rail a:hover span,#rail a:focus-visible span{opacity:1;transform:none}
+#rail i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.5;transition:height .35s,opacity .35s}#rail [aria-current] i{height:30px;opacity:1}
+
+/* появление */
+.rv{--e:cubic-bezier(.2,.75,.15,1)}
+.rv[data-rv=rise]{opacity:0;transform:translateY(38px)}.rv[data-rv=row]{opacity:0;transform:translateY(46px)}
+.rv[data-rv=card]{clip-path:inset(100% 0 0 0 round 30px);transform:translateY(70px)}
+.rv[data-rv=line]{clip-path:inset(-10% 0 110% 0);transform:translateY(60%)}
+.rv[data-rv=tick]{opacity:0;transform:translateY(90px) rotate(7deg)}
+.rv.on{opacity:1;transform:none;transition:opacity .7s var(--d,0s),transform 1s var(--e) var(--d,0s),clip-path 1.1s var(--e) var(--d,0s)}
+.rv.on[data-rv=card]{clip-path:inset(0 0 0 0 round 30px)}.rv.on[data-rv=line]{clip-path:inset(-10% 0 -25% 0)}
+.calm .rv{transform:none!important;clip-path:none!important;opacity:0}.calm .rv.on{opacity:1;transition:opacity .4s}
+#peek{position:fixed;left:0;top:0;z-index:15;width:246px;height:300px;pointer-events:none}
+#peek img{width:100%;height:100%;object-fit:contain;padding:18px;border-radius:28px;background:radial-gradient(circle at 50% 38%,#8f1f42,var(--night) 82%);opacity:0;scale:.7;transition:opacity .25s,scale .45s cubic-bezier(.2,.8,.2,1)}
+#peek.ph0 img{object-fit:cover;padding:0}#peek.on img{opacity:1;scale:1}
+#stamp{position:absolute;right:22px;bottom:192px;border:4px solid var(--rose);color:var(--rose);border-radius:16px;padding:5px 14px;font-weight:800;font-size:23px;letter-spacing:-.03em;rotate:-13deg;opacity:0;visibility:hidden;background:var(--wine)}
+#stamp.on{opacity:1;visibility:visible;animation:st .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes st{from{opacity:0;transform:scale(2.6)}}
+#giant{position:relative;height:clamp(180px,33vw,520px);margin-top:20px;overflow:hidden;font-weight:800;font-size:25.5vw;line-height:.8;letter-spacing:-.065em;color:#ffe9ec;text-align:center;user-select:none}
+#giant span{position:absolute;inset:auto 0 3.5vw;display:block}#giant img{position:absolute;left:50%;top:1%;height:112%;width:auto;transform:translate(-50%,0)}
+@media(max-width:1080px){#rail{display:none}#burger{display:block}}
+@media(min-width:1081px){#menu{display:none}}
+@media(max-width:860px) and (max-height:680px){#top .l p{display:none}}
+@media(max-width:349px){header .btn{display:none}}
+@media(max-width:680px){#giant{height:44vw}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w">
+ <a class="logo" href="#top">Molaria</a>
+ <nav><a href="#services" data-t="n1">Услуги и цены</a><a href="#doctors" data-t="n2">Врачи</a><a href="#bot" data-t="n3">Бот записи</a></nav>
+ <div class="lang" role="group" aria-label="Язык / Til"><button id="l-ru" aria-pressed="true">RU</button><button id="l-uz" aria-pressed="false">UZ</button></div>
+ <a class="btn" href="#book" data-t="cta">Записаться</a>
+ <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Меню / Menyu"><i></i><i></i></button>
+</div></header>
+<div id="menu"><nav aria-label="Меню / Menyu">
+ <a href="#services" data-t="n1">Услуги и цены</a><a href="#doctors" data-t="n2">Врачи</a><a href="#book" data-t="bkh">Запись на приём</a><a href="#bot" data-t="n3">Бот записи</a>
+ <div class="sub"><a href="#caries" data-t="g1">Кариес</a><a href="#impl" data-t="g2">Имплант</a><a href="#white" data-t="g3">Оттенок</a></div>
+ <a class="btn" href="#book" data-t="cta2">Записаться на приём</a>
+</nav></div>
+<nav id="rail" aria-label="Molaria"><a href="#top"><span>Molaria</span><i></i></a><a href="#caries"><span data-t="g1">Кариес</span><i></i></a><a href="#impl"><span data-t="g2">Имплант</span><i></i></a><a href="#white"><span data-t="g3">Оттенок</span><i></i></a></nav>
+<main>
+<div id="story">
+ <div id="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div id="words" aria-hidden="true"><span><i style="animation-delay:120ms">M</i><i style="animation-delay:190ms">o</i><i style="animation-delay:260ms">l</i><i style="animation-delay:330ms">a</i><i style="animation-delay:400ms">r</i><i style="animation-delay:470ms">i</i><i style="animation-delay:540ms">a</i></span><span data-t="g1">Кариес</span><span data-t="g2">Имплант</span><span data-t="g3">Оттенок</span></div>
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <img id="poster" src="img/r/a110.webp" alt="">
+ <section class="st" id="top" data-stage data-bg="#0d0408" data-tone="dark"><div class="pin w">
+  <div class="l"><h1 data-t="h1">Сначала покажем, потом лечим</h1>
+  <p data-t="h1p">Покрутите зуб и листайте вниз. На модели видно, что внутри, что сделает врач и сколько это стоит.</p>
+  <div class="row"><a class="btn" href="#book" data-t="cta2">Записаться на приём</a><button class="btn alt" id="motion" data-t="mo" hidden>Включить анимацию</button></div></div>
+  <div class="rr"><div class="sw"><a href="#caries"><img src="img/s1.webp" alt=""><span data-t="g1">Кариес</span></a><a href="#impl"><img src="img/s2.webp" alt=""><span data-t="g2">Имплант</span></a><a href="#white"><img src="img/s3.webp" alt=""><span data-t="g3">Оттенок</span></a></div>
+  <p class="demo" data-t="demo">Демо-проект TAB studio. Клиника, врачи и цены вымышлены.</p></div>
+ </div></section>
+ <section class="st" id="caries" data-stage data-bg="#3d0a1f" data-tone="dark"><div class="pin w">
+  <h2 data-t="s1">Кариес прячется под эмалью</h2>
+  <p data-t="s1p">Снаружи видна только тёмная точка, а внутри уже полость. Пока она не дошла до нерва, хватит одного визита и пломбы.</p>
+  <p class="price" data-t="s1c">Лечение кариеса от 450 000 сум</p>
+  <div class="row"><button class="btn alt" id="cure" aria-pressed="false" data-t="cure">Поставить пломбу</button></div>
+ </div></section>
+ <section class="st" id="impl" data-stage data-bg="#10141d" data-tone="dark"><div class="pin w">
+  <h2 data-t="s2">Имплантат заменяет корень</h2>
+  <p data-t="s2p">Титановый винт приживается в кости за несколько месяцев. Затем на него ставят абатмент и коронку. Соседние зубы не обтачивают.</p>
+  <p class="price" data-t="s2c">Имплантация от 6 500 000 сум</p>
+  <div class="row"><button class="btn alt" data-go="impl" data-t="s2b">Записаться к имплантологу</button></div>
+ </div></section>
+ <section class="st lt" id="white" data-stage data-bg="#dcd7d5" data-tone="light"><div class="pin w">
+  <h2 data-t="s3">Оттенок выбираете вы</h2>
+  <p data-t="s3p">Подвигайте ползунок, чтобы увидеть разницу. Врач подскажет, какой тон достижим для вашей эмали.</p>
+  <div class="shade"><label for="shade" data-t="shl">Оттенок зуба</label><input type="range" id="shade" min="0" max="4" step="0.01" value="1"><div class="ends"><span data-t="sh0">Тёплый</span><span data-t="sh1">Очень светлый</span></div></div>
+  <p class="price" data-t="s3c">Отбеливание от 1 800 000 сум</p>
+ </div></section>
+ <div class="tag" data-g="cut" data-p="-0.95,0.66"><i></i><b data-t="t1">Эмаль</b></div>
+ <div class="tag" data-g="cut" data-p="-1.02,-1.15"><i></i><b data-t="t2">Дентин</b></div>
+ <div class="tag" data-g="cut" data-p="-0.73,-1.8"><i></i><b data-t="t3">Нерв</b></div>
+ <div class="tag" data-g="imp" data-p="-0.95,0.75"><i></i><b data-t="t4">Коронка</b></div>
+ <div class="tag" data-g="imp" data-p="-0.32,-1.9"><i></i><b data-t="t5">Имплантат</b></div>
+</div>
+
+<section class="sec" id="services"><div class="w">
+ <div class="head"><h2 data-t="svh">Услуги и цены</h2><p data-t="svp">Нажмите на услугу, и она сразу подставится в запись. Точную сумму врач назовёт после осмотра, до начала лечения.</p></div>
+ <ul class="sv" id="sv"></ul>
+</div></section>
+
+<section class="band" id="clinic"><img src="img/clinic.webp" alt="" loading="lazy" width="1920" height="1080"><div class="w"><h2 data-t="cl">План и цена известны до начала лечения</h2></div></section>
+
+<section class="sec docs" id="doctors"><div class="w">
+ <div class="head"><h2 data-t="dch">Кто будет лечить</h2><p data-t="dcp">Фото стоковые. В рабочей версии здесь будут снимки, образование и стаж врачей вашей клиники.</p></div>
+ <ul id="dc"></ul>
+</div></section>
+
+<section class="sec" id="book"><div class="w">
+ <div class="head"><h2 data-t="bkh">Запись на приём</h2><p data-t="bkp">Видно только свободное время. Запись сразу попадает к администратору, а бот напомнит о визите.</p></div>
+ <form class="bk" id="form" novalidate>
+  <div>
+   <fieldset><legend data-t="f1">Что нужно</legend><div class="ch" id="f-svc"></div></fieldset>
+   <fieldset><legend data-t="f2">Врач</legend><div class="ch" id="f-doc"></div></fieldset>
+   <fieldset><legend data-t="f3">День</legend><div class="ch days" id="f-day"></div></fieldset>
+   <fieldset><legend data-t="f4">Время</legend><div class="ch tm" id="f-time"></div></fieldset>
+   <fieldset><legend data-t="f5">Контакты</legend><div class="fl">
+    <label for="name"><span data-t="fn">Имя</span><input id="name" autocomplete="given-name" maxlength="40"></label>
+    <label for="phone"><span data-t="fp">Телефон</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+998"></label></div>
+    <p class="err" id="err" role="alert"></p></fieldset>
+  </div>
+  <aside class="tk"><b id="stamp" data-t="bk" aria-hidden="true">Записано</b><dl id="tk" aria-live="polite"></dl><div class="ft"><button class="btn" id="go" data-t="go">Записаться</button></div></aside>
+ </form>
+</div></section>
+
+<section class="sec bot" id="bot"><div class="w">
+ <div class="head"><h2 data-t="bth">Что видят пациент и администратор</h2><p data-t="btp">Это показ бота прямо на сайте, он работает без Telegram. Запишитесь в телефоне пациента или в форме выше, и уведомление сразу придёт администратору.</p></div>
+ <div class="sim">
+  <div class="ph"><div><div class="pt"><i>M</i><span><b>Molaria</b><small data-t="p1">Телефон пациента</small></span></div><div class="log" id="lp" role="log" tabindex="0"></div></div></div>
+  <div class="ph ad"><div><div class="pt"><i>A</i><span><b data-t="p2h">Записи клиники</b><small data-t="p2">Телефон администратора</small></span></div><div class="log" id="la" role="log" tabindex="0"></div></div></div>
+  <div class="ctl"><h3 data-t="ch">Перемотать время</h3><ol id="ctl"></ol><a class="btn" id="tg" hidden data-t="tg">Открыть в Telegram</a><p id="ctlp" data-t="cp">Кнопки включатся, когда появится запись.</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="w">
+ <h2 data-t="fth">Такой же сайт и бот для вашей клиники</h2>
+ <div class="ft3">
+  <div><h3 data-t="a1">Что меняется под вас</h3><p data-t="a1p">Название, цвета, услуги, цены, врачи и расписание. Сайт и бот на русском и узбекском.</p></div>
+  <div><h3 data-t="a2">Что получает администратор</h3><p data-t="a2p">Новые записи, подтверждения, переносы и отмены в одном чате Telegram.</p></div>
+  <div><h3 data-t="a3">Что получает пациент</h3><p data-t="a3p">Запись в любое время и напоминания за сутки и за 2 часа до приёма.</p></div>
+ </div>
+ <div class="fin"><span>TAB studio, <span data-t="city">Ташкент</span></span><span data-t="demo">Демо-проект TAB studio. Клиника, врачи и цены вымышлены.</span></div>
+</div><div id="giant" aria-hidden="true"><span>Molaria</span><img src="img/r/a110.webp" alt="" loading="lazy"></div></footer>
+<div id="veil" aria-hidden="true"><b></b></div>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<script src="app.js"></script>
+<script src="../pack.js"></script>
+<script src="scene.js"></script>
+<script src="motion.js"></script>
+</body></html>

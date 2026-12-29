@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mayin салон красоты</title>
+<meta name="claude:search" content="Демо-сайт вымышленного салона красоты Mayin. На первом экране живая девушка встряхивает волосы и оборачивается, затем можно примерить ей шесть оттенков волос. Услуги и цены листаются как бумажный журнал с объёмными страницами. Онлайн-запись считает время и сумму нескольких процедур. Светлый журнальный стиль, крупные цветные поля, русский и узбекский.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт салона красоты с примеркой цвета волос и онлайн-записью">
+<link rel="preload" href="fonts/prata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Mayin</a><span class="demo" data-t="demo">Демо-проект</span>
+  <nav><a href="#color" data-t="n1">Примерить цвет</a><a href="#journal" data-t="n2">Услуги и цены</a><a href="#place" data-t="n3">Салон</a></nav>
+  <button id="lang" type="button" aria-label="O‘zbekcha">UZ</button>
+  <a class="btn" href="#book" data-t="cta">Записаться</a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i></i><i></i></button>
+</header>
+<div id="menu" inert>
+  <a href="#color" data-t="n1">Примерить цвет</a><a href="#journal" data-t="n2">Услуги и цены</a><a href="#place" data-t="n3">Салон</a><a href="#book" data-t="b1">Запись</a>
+  <p><span id="mcont"></span><button class="motion" type="button"></button></p>
+</div>
+<main>
+<section id="top" class="film">
+  <div class="stage">
+    <div id="word" aria-hidden="true"></div>
+    <img id="poster" src="img/poster.webp" alt="Девушка с каре взмахивает волосами и оборачивается">
+    <canvas id="girl" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1 data-t="h1">Mayin значит «мягкий»</h1>
+      <p data-t="lead">Салон красоты в Ташкенте: волосы, ногти, лицо и макияж. Каждый день с 9:00 до 21:00.</p>
+      <div class="row"><a class="btn big" href="#book" data-t="cta">Записаться</a><a class="link" href="#color" data-t="try">Примерить цвет волос</a></div>
+    </div>
+    <div class="picker" inert>
+      <h2 data-t="c1">Какой цвет вам пойдёт?</h2>
+      <p class="sdesc" id="sdesc"></p>
+      <div id="shades" role="radiogroup"></div>
+      <div class="buy"><div><b id="sprice"></b><span id="smin"></span></div><button class="btn big" id="sbook" type="button" data-t="c2">Хочу такой</button></div>
+    </div>
+    <div id="hint" data-t="hint">Листайте вниз</div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="stage">
+    <div class="jhead"><h2 data-t="j1">Услуги и цены</h2><div id="tabs"></div></div>
+    <div class="scene"><div id="book3d"></div></div>
+    <div class="jnav"><button id="prev" type="button" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><span id="jpos"></span><button id="next" type="button" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  </div>
+</section>
+
+<section id="place">
+  <div class="stage">
+    <div class="mirror"><img src="img/room.webp" alt="Светлый зал салона с овальными зеркалами в подсветке" loading="lazy"></div>
+    <h2 class="before" data-t="p1">Садитесь к зеркалу</h2>
+    <div class="info">
+      <h2 data-t="p2">Светлый зал и своё зеркало для каждой</h2>
+      <dl>
+        <div><dt data-t="p3">Адрес</dt><dd id="addr"></dd></div>
+        <div><dt data-t="p4">Часы</dt><dd data-t="p4d">Каждый день, 9:00–21:00</dd></div>
+        <div><dt data-t="p5">Телефон</dt><dd><a id="tel"></a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2 data-t="b1">Запись</h2>
+    <p class="sub" data-t="b0">Выберите одну процедуру или соберите визит из нескольких: мастера примут вас подряд.</p>
+    <div class="cols">
+      <form id="form" novalidate>
+        <fieldset><legend data-t="b2">Процедуры</legend><div id="svc"></div></fieldset>
+        <fieldset id="mf"><legend data-t="b3">Мастер</legend><div id="masters"></div></fieldset>
+        <fieldset><legend data-t="b4">День</legend><div id="days" class="hs"></div></fieldset>
+        <fieldset><legend data-t="b5">Время</legend><div id="times" aria-live="polite"></div></fieldset>
+        <fieldset class="who"><legend data-t="b6">Контакты</legend>
+          <label for="nm"><span data-t="b7">Имя</span><input id="nm" autocomplete="given-name" maxlength="40"></label>
+          <label for="ph"><span data-t="b8">Телефон</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="20"></label>
+        </fieldset>
+      </form>
+      <aside>
+        <div id="ticket"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="ftop"><a class="btn inv big" href="#book" data-t="cta">Записаться</a><p id="fcont"></p></div>
+    <div class="fword" aria-hidden="true">Mayin</div>
+    <p class="fine"><span data-t="f1">Демо-проект. Салон, цены и имена мастеров выдуманы, запись никуда не отправляется.</span> <span data-t="f2">Фото и видео с Pexels:</span> Karola G, Antonio Friedemann, RDNE Stock project, Umay Karataş, KoolShooters, Anna Tarazevich, Max Vakhtbovych.</p>
+    <p class="fine"><b><span data-t="f3">Сайт сделала</span> TAB studio</b></p>
+    <button class="motion" type="button"></button>
+  </div>
+</footer>
+<div id="curtain" aria-hidden="true"><span>Mayin</span></div>
+<script src="config.js"></script>
+<script src="text.js"></script>
+<script src="../pack.js"></script>
+<script src="film.js"></script>
+<script src="journal.js"></script>
+<script src="booking.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
+</body>
+</html>

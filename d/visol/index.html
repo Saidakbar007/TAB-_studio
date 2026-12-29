@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visol, свадебная флористика</title>
+<meta name="claude:search" content="Демо-сайт вымышленной студии свадебной флористики и декора. Посетитель листает свадебный альбом, проходит через цветочную арку, выбирает палитру свадьбы и считает стоимость оформления. Светлый розовый стиль, настоящие фото, русский и узбекский языки. Wedding florist landing page.">
+<script>{const r=document.documentElement;r.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('still','calm')}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Marck+Script&family=Mulish:wght@400;600&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip">К содержанию</a>
+<header id="top">
+  <a class="logo" href="#home">Visol</a>
+  <nav id="nav"><a href="#album" data-t="n1">Альбом</a><a href="#work" data-t="n2">Оформление</a><a href="#palette" data-t="n3">Палитры</a><a href="#day" data-t="n4">День свадьбы</a></nav>
+  <div class="lang" role="group" aria-label="Язык / Til"><button data-l="ru" aria-pressed="true">RU</button><button data-l="uz" aria-pressed="false">UZ</button></div>
+  <a class="btn small" href="#quote" data-t="n5">Рассчитать</a>
+  <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
+</header>
+<main>
+<section id="film" aria-label="Visol">
+  <div id="stage">
+    <div id="white"></div>
+    <canvas id="petals-b" aria-hidden="true"></canvas>
+    <div class="word" id="word" aria-hidden="true"><span>Visol</span></div>
+    <div id="hand"><img src="img/bouquet.webp" srcset="img/bouquet-m.webp 760w, img/bouquet.webp 1300w" sizes="(max-aspect-ratio: 9/10) 100vw, 75vh" width="1300" height="1621" alt="Букет розовых ранункулюсов в руке"></div>
+    <div id="hero">
+      <h1 data-t="h1">Свадебная флористика и декор в Ташкенте</h1>
+      <p data-t="lead">От букета невесты до арки и зала: собираем всю свадьбу в одной палитре.</p>
+      <div class="row"><a class="btn" href="#quote" data-t="hb1">Рассчитать оформление</a><a class="line" href="#album" data-t="hb2">Листать альбом</a></div>
+      <button class="line" id="motion" data-t="motion">Включить анимацию</button>
+    </div>
+    <div id="scene"><div id="book"></div></div>
+    <img id="hall" src="img/hall.webp" alt="Длинный стол с дорожкой из белых цветов">
+    <img id="plate" src="img/arch-plate.webp" alt="Арка из роз и гортензий">
+    <img id="front" src="img/arch-cut.webp" alt="">
+    <div id="halltext"><h2 data-t="hallh">А за аркой вас ждут гости</h2><p data-t="hallp">Оформляем зал и столы теми же цветами, что и церемонию.</p><a class="btn" href="#work" data-t="hallb">Что входит и сколько стоит</a></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="work" class="band">
+  <div class="head"><h2 data-t="s2">Что мы оформляем</h2><p data-t="s2p">Добавляйте нужное в смету, сумма сразу обновится.</p></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="palette" class="band">
+  <div class="pick"><h2 data-t="s3">Выберите палитру свадьбы</h2><p data-t="s3p">Букет, декор и бутоньерка меняются вместе. Сайт тоже перекрасится в ваш цвет.</p><div id="pals" role="radiogroup" aria-label="Палитра"></div></div>
+  <div class="prints" id="prints"></div>
+</section>
+
+<section id="day" class="band">
+  <h2 data-t="s4">Как проходит день свадьбы</h2>
+  <div class="dayg"><figure><img src="img/florist.webp" alt="Флорист собирает букет в мастерской" loading="lazy"></figure>
+  <ol>
+    <li><b>05:00</b><div><h3 data-t="d1">Собираем букет</h3><p data-t="d1p">Цветы приезжают в мастерскую за сутки и отдыхают в воде. Букет собираем утром в день свадьбы.</p></div></li>
+    <li><b>08:30</b><div><h3 data-t="d2">Привозим невесте</h3><p data-t="d2p">Букет и бутоньерки приезжают в коробке с водой, до начала съёмки.</p></div></li>
+    <li><b>11:00</b><div><h3 data-t="d3">Ставим арку и зал</h3><p data-t="d3p">Заканчиваем за три часа до церемонии, чтобы фотограф успел снять пустой зал.</p></div></li>
+    <li><b>00:30</b><div><h3 data-t="d4">Всё разбираем</h3><p data-t="d4p">Ночью увозим конструкции. Цветы со столов можно раздать гостям.</p></div></li>
+  </ol></div>
+</section>
+
+<section id="quote" class="band">
+  <h2 data-t="s5">Рассчитайте оформление</h2>
+  <form id="form" class="qg" novalidate>
+    <div>
+      <label class="date"><span data-t="date">Дата свадьбы</span><input type="date" id="wdate" required></label>
+      <h3 data-t="sea">Что цветёт к вашей дате</h3>
+      <div id="season"></div><p class="note" data-t="seanote">Ориентир по местному сезону. В другие месяцы цветы приходят из теплиц и по импорту.</p>
+      <h3 data-t="items">Состав оформления</h3>
+      <ul id="list"></ul>
+      <p class="mini" aria-hidden="true"><span data-t="sum">Предварительно</span><b id="mini"></b></p>
+    </div>
+    <aside class="bill"><div id="ask">
+      <p data-t="sum">Предварительно</p><output id="total">0</output>
+      <p id="palname"></p><p class="note" data-t="sumnote">С доставкой и монтажом по Ташкенту. Точная цена после осмотра площадки.</p>
+      <label><span data-t="name">Ваше имя</span><input id="who" autocomplete="name" required></label>
+      <label><span data-t="phone">Телефон</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" required></label>
+      <p id="err" role="alert"></p>
+      <button class="btn" data-t="send">Отправить заявку</button></div>
+      <div id="done" hidden tabindex="-1"><h3 data-t="ok">Спасибо! Заявка собрана.</h3><p id="recap"></p><p data-t="okp">Это демо-проект, данные никуда не отправлены. На рабочем сайте их сразу получит менеджер студии.</p><button type="button" class="btn" id="again" data-t="again">Изменить расчёт</button></div>
+    </aside>
+  </form>
+</section>
+</main>
+<footer class="band">
+  <h2 data-t="foot">Обсудим вашу дату?</h2>
+  <p class="big"><a id="fphone"></a><span id="faddr"></span></p>
+  <p class="fword" aria-hidden="true">Visol</p>
+  <div class="fine"><p data-t="demo">Демо-проект. Студия Visol, цены и контакты вымышлены.</p><p><span data-t="credit">Фото: Pexels</span></p><p data-t="by">Сайт: TAB studio</p></div>
+</footer>
+<div id="veil" aria-hidden="true"><span>Visol</span></div>
+<script src="config.js"></script><script src="uz.js"></script><script src="film.js"></script><script src="app.js"></script>
+</body>
+</html>

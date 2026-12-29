@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Shafaq, горный отель</title>
+<meta name="claude:search" content="Демо-сайт вымышленного горного отеля Shafaq. Камера при прокрутке пролетает сквозь настоящие фотографии: заснеженный дом в сумерках, камин, ужин при свечах, номер и рассвет у купели. Есть выбор номера с осмотром, календарь, расчёт стоимости по ночам и шахматка администратора. Лендинг гостиницы на русском, узбекском и английском.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт горного отеля с онлайн-бронированием">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <a class="logo" href="#top">Shafaq</a><span id="demo" data-t="demo">Демо-проект</span>
+  <div id="menu">
+    <nav><a href="#rooms" data-t="n1">Номера</a><a href="#house" data-t="n2">В доме</a><a href="#place" data-t="n3">Дорога</a><a href="#owner" data-t="n4">Для владельца</a></nav>
+    <div id="langs" role="group" aria-label="Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="en">EN</button></div>
+  </div>
+  <a class="btn" href="#book" data-t="cta">Забронировать</a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i></i><i></i></button>
+</header>
+<div id="veil" aria-hidden="true"></div>
+<main>
+<section id="top">
+  <div id="stage">
+    <img id="poster" src="img/s/arrive-m.webp" alt="" fetchpriority="high">
+    <img id="poster2" alt="" style="opacity:0">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <div id="caps"></div>
+    <div id="clock" aria-hidden="true"><b>17:40</b></div>
+    <button id="motion" class="btn" type="button" hidden data-t="motion">Включить анимацию</button>
+    <div id="dots" role="group" aria-label="17:40 – 07:05"></div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="view" id="view">
+    <canvas id="room" role="img" tabindex="0"></canvas>
+    <img id="roomPoster" src="img/s/double-m.webp" alt="" loading="lazy">
+    <p id="hint" data-t="hint">Потяните, чтобы осмотреться</p>
+  </div>
+  <div class="pick rv">
+    <h2 data-t="roomsH">Четыре способа проснуться в горах</h2>
+    <div id="tabs" role="radiogroup"></div>
+    <div id="roomInfo" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="house">
+  <div class="head rv"><h2 data-t="houseH">Из дома можно не выходить</h2>
+    <div class="arrows"><button type="button" id="prev" aria-label="←"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="→"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div id="reel" class="rv" tabindex="0"></div>
+</section>
+
+<section id="place">
+  <img src="img/h/place.webp" alt="" loading="lazy">
+  <div class="note rv"><h2 data-t="placeH">Чимган, около двух часов от Ташкента</h2><p data-t="placeP"></p><dl id="rules"></dl></div>
+</section>
+
+<section id="book">
+  <form id="form" novalidate>
+    <div class="left rv">
+      <h2 data-t="bookH">Когда вас ждать?</h2>
+      <div id="bookRooms" role="radiogroup"></div>
+      <div id="cal"></div>
+      <div class="row"><span data-t="guests">Гостей</span><div class="step"><button type="button" id="gm" aria-label="−">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="+">+</button></div></div>
+      <div id="extras"></div>
+    </div>
+    <aside id="sum" class="rv">
+      <img id="sumImg" src="img/s/double-m.webp" alt="" loading="lazy">
+      <div id="sumBody" aria-live="polite"></div>
+      <label for="name"><span data-t="name">Имя</span><input id="name" autocomplete="name"></label>
+      <label for="phone"><span data-t="phone">Телефон</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      <p id="err" role="alert"></p>
+      <button class="btn big" data-t="send">Отправить заявку</button>
+      <small data-t="sendNote"></small>
+    </aside>
+    <div id="done" hidden tabindex="-1"></div>
+  </form>
+</section>
+
+<section id="owner">
+  <div class="head rv"><div><h2 data-t="ownH">А это видит администратор</h2><p data-t="ownP"></p></div><div id="kpi"></div></div>
+  <div class="scroll rv" id="boardWrap"><div id="board"></div></div>
+  <div id="card" aria-live="polite"></div>
+</section>
+</main>
+<footer>
+  <div class="big rv">Shafaq</div>
+  <div class="cols"><p data-t="foot1"></p><p id="contacts"></p><p><b>TAB studio</b><br><span data-t="foot2"></span></p></div>
+  <details><summary data-t="credits">Авторы фотографий</summary><p>Pexels: artbovich, Tazzmanian Studios, Max Griss, Barnabas Davoti, Jonathan Borba, jx588, kadernamuslu, jimmykphotos, Batuhan Kocabaş, Roman Odintsov, Pavel Danilyuk, leeloothefirst, Matteo Milan, picbreak.</p></details>
+</footer>
+<script src="config.js"></script>
+<script src="text.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>

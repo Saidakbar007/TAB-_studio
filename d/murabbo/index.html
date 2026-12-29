@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кондитерская MURABBO</title>
+<meta name="claude:search" content="Демо-сайт кофейни-кондитерской: яркие цветные экраны, настоящие фото десертов, которые поворачиваются в объёме при прокрутке. Можно выбрать десерт, собрать коробку пончиков или макарон, оформить торт с надписью и отправить заказ. Лендинг кафе, меню кондитерской, интернет-витрина десертов.">
+<meta name="theme-color" content="#FFC61A">
+<link rel="preload" href="fonts/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#hero" data-go="hero">MURABBO</a>
+  <nav aria-label="Разделы">
+    <a href="#coffee" data-go="coffee" data-t="nav.coffee">Кофе</a>
+    <a href="#menu" data-go="menu" data-t="nav.menu">Меню</a>
+    <a href="#box" data-go="box" data-t="nav.box">Собрать коробку</a>
+    <a href="#cake" data-go="cake" data-t="nav.cake">Торт на заказ</a>
+    <a href="#place" data-go="place" data-t="nav.place">Адрес</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button></div>
+  <button type="button" class="cartb" id="cartOpen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 8.5h15l1 12h-17zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg><span data-t="nav.cart">Корзина</span><b id="cartN">0</b></button>
+  <button type="button" class="navb" id="navOpen" aria-haspopup="dialog"><i></i></button>
+</header>
+
+<main>
+<section id="hero" aria-label="Пять десертов">
+  <div class="stage" id="stage">
+    <div id="floods" aria-hidden="true"></div>
+    <div id="words" aria-hidden="true"></div>
+    <div class="bits" id="bitsB" aria-hidden="true"></div>
+    <div id="objs"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="bits" id="bitsF" aria-hidden="true"></div>
+    <div id="says"></div>
+    <div id="picks" role="group" aria-label="Выбор десерта"></div>
+  </div>
+</section>
+
+<section id="coffee">
+  <div class="stage">
+    <h2 data-t="cof.h">Айс-латте, который собирают при вас</h2>
+    <canvas id="cof" role="img" aria-label="Молоко льётся в стакан холодного кофе"></canvas>
+    <ol id="cofSteps"></ol>
+    <div class="cofBuy"><p data-t="cof.p">Холодный эспрессо, молоко, лёд. 350 мл.</p><button type="button" class="btn" id="cofBuy"></button></div>
+  </div>
+</section>
+
+<section id="menu" class="band">
+  <svg class="drip" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+  <div class="head"><h2 data-t="menu.h">Меню</h2><div class="chips" id="cats" role="group" aria-label="Категории"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-t="menu.note">Меню и цены вымышленные, для примера.</p>
+</section>
+
+<section id="box" class="band">
+  <svg class="drip" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+  <div class="boxL">
+    <h2 data-t="box.h">Соберите свою коробку</h2>
+    <p data-t="box.p">Выберите размер и нажимайте на вкусы. Коробку можно повернуть пальцем или мышкой.</p>
+    <div class="chips" id="boxKinds" role="group" aria-label="Размер коробки"></div>
+    <div class="flav" id="flav"></div>
+    <div class="boxSum"><div><span id="boxCount"></span><b id="boxPrice"></b></div>
+      <button type="button" class="btn ghost" id="boxMix" data-t="box.mix">Собрать за меня</button>
+      <button type="button" class="btn" id="boxAdd"></button></div>
+  </div>
+  <div class="boxR" id="boxView"><div class="scene3" id="scene3"></div></div>
+</section>
+
+<section id="cake" class="band">
+  <svg class="drip" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+  <div class="cakeR">
+    <div class="cakePic" id="cakePic">
+      <img src="img/cake.webp" width="1100" height="1000" alt="Торт с кремом и красной смородиной">
+      <div class="tint" id="tint"></div>
+      <svg id="cakeTxt" viewBox="0 0 1100 1000" aria-hidden="true"><g id="cakeG"></g></svg>
+    </div>
+  </div>
+  <form class="cakeL" id="cakeForm" autocomplete="off">
+    <h2 data-t="cake.h">Торт с вашими словами</h2>
+    <label for="cakeText" data-t="cake.text">Надпись на торте</label>
+    <input id="cakeText" maxlength="28" value="С днём рождения!">
+    <span class="lab" data-t="cake.color">Цвет крема</span>
+    <div class="chips sw" id="cakeCols" role="group" aria-label="Цвет крема"></div>
+    <span class="lab" data-t="cake.fill">Начинка</span>
+    <div class="chips" id="cakeFill" role="group" aria-label="Начинка"></div>
+    <label for="cakeG8"><span data-t="cake.guests">Гостей</span> <b id="cakeGn"></b></label>
+    <input id="cakeG8" type="range" min="6" max="40" step="1" value="12">
+    <label for="cakeDate" data-t="cake.date">К какому дню</label>
+    <input id="cakeDate" type="date">
+    <div class="boxSum"><div><span id="cakeKg"></span><b id="cakePrice"></b></div><button class="btn" data-t="add">В корзину</button></div>
+  </form>
+</section>
+
+<section id="place" class="band">
+  <svg class="drip" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+  <div class="oven">
+    <h2 data-t="oven.h">Когда что горячее</h2>
+    <div id="oven"></div>
+    <p id="ovenNow"></p>
+  </div>
+  <figure class="room" id="room"><img src="img/room.webp" alt="Розовый зал кофейни с круглыми креслами" loading="lazy"><canvas id="roomGl" aria-hidden="true"></canvas></figure>
+  <div class="addr">
+    <h2 data-t="place.h">Приходите в розовый зал</h2>
+    <dl>
+      <dt data-t="place.a">Адрес</dt><dd data-t="place.av">Ташкент, улица Сладкая, 7 (вымышленный)</dd>
+      <dt data-t="place.t">Часы</dt><dd data-t="place.tv">Каждый день с 8:00 до 23:00</dd>
+      <dt data-t="place.p">Телефон</dt><dd>+998 00 555 00 07</dd>
+    </dl>
+    <button type="button" class="btn" data-go="menu" data-t="place.b">Выбрать десерт</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="big" aria-hidden="true">MURABBO</div>
+  <p data-t="foot.d">Демо-проект. Название, адрес, меню и цены вымышленные. Заказы никуда не отправляются.</p>
+  <p><span data-t="foot.m">Сайт сделала студия</span> <b>TAB studio</b></p>
+  <details><summary data-t="foot.p">Источники фото и видео</summary><p id="credits"></p></details>
+</footer>
+
+<dialog id="nav" aria-label="Меню сайта"></dialog>
+<dialog id="dlg" aria-label="Десерт"></dialog>
+<dialog id="cart" aria-label="Корзина"></dialog>
+<div id="toast" role="status"></div>
+<button type="button" id="motion" hidden></button>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="gl.js"></script>
+<script src="../pack.js"></script>
+<script src="hero.js"></script>
+<script src="coffee.js"></script>
+<script src="shop.js"></script>
+<script src="box.js"></script>
+<script src="cake.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

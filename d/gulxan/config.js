@@ -1,0 +1,45 @@
+// Всё, что меняется под настоящий ресторан: название, часы, меню, цены, залы, столы.
+// n: название, d: состав, w: выход, t: метки. Первым идёт русский, вторым узбекский.
+window.CFG = {
+  name: 'GULXAN', studio: 'TAB studio', phone: '+998 00 555 01 01',
+  open: 12 * 60, close: 24 * 60, slot: 30, days: 14, stay: 120, delivery: 25000, freeFrom: 400000,
+  cats: [
+    { id: 'fire', n: ['С огня', 'Olovda'] }, { id: 'cold', n: ['Закуски и салаты', 'Gazak va salatlar'] }, { id: 'warm', n: ['Супы и хлеб', 'Sho‘rva va non'] },
+    { id: 'sweet', n: ['Десерты', 'Shirinliklar'] }, { id: 'drink', n: ['Напитки', 'Ichimliklar'] },
+  ],
+  dishes: [
+    { id: 'gulxan', c: 'fire', p: 460000, w: ['750 г, на двоих', '750 g, ikki kishiga'], n: ['Стейк «Гулхан»', '«Gulxan» steyki'], d: ['Говядина на гриле, томаты на ветке, печёные грибы, чеснок, розмарин', 'Grilda mol go‘shti, shoxchali pomidor, pishirilgan qo‘ziqorin, sarimsoq, rozmarin'] },
+    { id: 'ribeye', c: 'fire', p: 390000, w: ['500 г', '500 g'], n: ['Рибай на кости', 'Suyakli ribay'], d: ['Говядина, крупная соль, чёрный перец. Прожарку выбираете вы', 'Mol go‘shti, yirik tuz, qora murch. Pishish darajasini o‘zingiz tanlaysiz'], cook: 1 },
+    { id: 'tomahawk', c: 'fire', p: 690000, w: ['1 кг, на троих', '1 kg, uch kishiga'], n: ['Томагавк', 'Tomagavk'], d: ['Говядина на длинной кости, картофель, томаты, соус из печёного перца', 'Uzun suyakli mol go‘shti, kartoshka, pomidor, pishgan qalampir sousi'], cook: 1 },
+    { id: 'lamb', c: 'fire', p: 260000, w: ['400 г', '400 g'], n: ['Каре ягнёнка', 'Qo‘zi qovurg‘asi'], d: ['Ягнёнок, пряные травы, печёный чеснок, томаты', 'Qo‘zi go‘shti, ziravor o‘tlar, pishgan sarimsoq, pomidor'] },
+    { id: 'shashlik', c: 'fire', p: 68000, w: ['180 г, шампур', '180 g, bir six'], n: ['Шашлык в глазури', 'Glazurli shashlik'], d: ['Мясо на углях, сладко-острая глазурь, лук', 'Cho‘g‘da pishgan go‘sht, shirin-achchiq glazur, piyoz'], t: ['остро', 'achchiq'] },
+    { id: 'chicksk', c: 'fire', p: 62000, w: ['200 г', '200 g'], n: ['Куриный шашлык с овощами', 'Sabzavotli tovuq shashlik'], d: ['Курица, сладкий перец, лук, салат из красной капусты', 'Tovuq, shirin qalampir, piyoz, qizil karam salati'] },
+    { id: 'chicken', c: 'fire', p: 98000, w: ['300 г', '300 g'], n: ['Курица с базиликом', 'Rayhonli tovuq'], d: ['Куриное филе на гриле, стручковая фасоль, томаты, базилик', 'Grilda tovuq filesi, loviya, pomidor, rayhon'] },
+    { id: 'fish', c: 'fire', p: 185000, w: ['280 г', '280 g'], n: ['Рыба с хрустящей кожей', 'Qarsildoq terili baliq'], d: ['Филе на гриле, руккола, томаты черри, сладкий перец', 'Grilda baliq filesi, rukkola, cherri, shirin qalampir'] },
+    { id: 'veg', c: 'fire', p: 54000, w: ['250 г', '250 g'], n: ['Овощи с углей', 'Cho‘g‘da sabzavotlar'], d: ['Мини-кукуруза, брокколи, картофель, лук, кунжут', 'Mini makkajo‘xori, brokkoli, kartoshka, piyoz, kunjut'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'tomato', c: 'cold', p: 46000, w: ['220 г', '220 g'], n: ['Салат из томатов', 'Pomidorli salat'], d: ['Томаты разных сортов, красный лук, базилик', 'Har xil pomidorlar, qizil piyoz, rayhon'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'green', c: 'cold', p: 52000, w: ['200 г', '200 g'], n: ['Зелёный салат', 'Ko‘k salat'], d: ['Листья салата, морковь, хрустящие хлопья, лёгкая заправка', 'Salat barglari, sabzi, qarsildoq bo‘laklar, yengil sous'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'hummus', c: 'cold', p: 44000, w: ['240 г', '240 g'], n: ['Хумус с нутом', 'No‘xatli xumus'], d: ['Нут, тахини, оливковое масло, барбарис', 'No‘xat, tahini, zaytun moyi, zirk'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'tartar', c: 'cold', p: 110000, w: ['160 г', '160 g'], n: ['Тартар из говядины', 'Mol go‘shtidan tartar'], d: ['Рубленая вырезка, желтковый соус, петрушка', 'Qiymalangan lahm go‘sht, tuxum sarig‘i sousi, petrushka'] },
+    { id: 'carpaccio', c: 'cold', p: 118000, w: ['150 г', '150 g'], n: ['Карпаччо', 'Karpachcho'], d: ['Тонкая говядина, маринованные грибы, сыр, хлебная палочка с кунжутом', 'Yupqa mol go‘shti, marinadlangan qo‘ziqorin, pishloq, kunjutli non tayoqcha'] },
+    { id: 'lentil', c: 'warm', p: 42000, w: ['350 мл', '350 ml'], n: ['Чечевичный суп', 'Yasmiq sho‘rva'], d: ['Красная чечевица, томат, зира, кинза', 'Qizil yasmiq, pomidor, zira, kashnich'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'pumpkin', c: 'warm', p: 45000, w: ['350 мл', '350 ml'], n: ['Тыквенный крем-суп', 'Qovoqli krem-sho‘rva'], d: ['Печёная тыква, сливки, тыквенные семечки', 'Pishirilgan qovoq, qaymoq, qovoq urug‘i'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'layered', c: 'warm', p: 18000, w: ['2 штуки', '2 dona'], n: ['Слоёные лепёшки', 'Qatlamali non'], d: ['Тонкое тесто слоями, печём к заказу', 'Yupqa qatlamli xamir, buyurtmaga pishiramiz'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'cheese', c: 'warm', p: 48000, w: ['300 г', '300 g'], n: ['Лепёшка с сыром', 'Pishloqli non'], d: ['Тесто, сыр, сливочное масло, травы', 'Xamir, pishloq, sariyog‘, ko‘katlar'], t: ['без мяса', 'go‘shtsiz'] },
+    { id: 'choco', c: 'sweet', p: 52000, w: ['140 г', '140 g'], n: ['Шоколадный кекс', 'Shokoladli keks'], d: ['Тёмный шоколад, кофейный крем, шоколадная крошка', 'Qora shokolad, qahvali krem, shokolad bo‘laklari'] },
+    { id: 'brick', c: 'sweet', p: 58000, w: ['130 г', '130 g'], n: ['Шоколадный брусок', 'Shokoladli brusok'], d: ['Плотный шоколадный бисквит, карамельный крем', 'Quyuq shokoladli biskvit, karamel krem'] },
+    { id: 'lemon', c: 'drink', p: 32000, w: ['400 мл', '400 ml'], n: ['Лимонад с ананасом', 'Ananasli limonad'], d: ['Ананас, лайм, мята, содовая', 'Ananas, laym, yalpiz, gazli suv'] },
+    { id: 'orange', c: 'drink', p: 36000, w: ['350 мл', '350 ml'], n: ['Апельсиновый сок', 'Apelsin sharbati'], d: ['Свежие апельсины, без сахара', 'Yangi apelsinlar, shakarsiz'] },
+    { id: 'tea', c: 'drink', p: 20000, w: ['400 мл', '400 ml'], n: ['Чёрный чай', 'Qora choy'], d: ['Листовой чай, завариваем при заказе', 'Bargli choy, buyurtmaga damlaymiz'] },
+    { id: 'spice', c: 'drink', p: 34000, w: ['700 мл, чайник', '700 ml, choynak'], n: ['Чай со специями', 'Ziravorli choy'], d: ['Корица, бадьян, кардамон, гвоздика', 'Dolchin, badyan, kardamon, qalampirmunchoq'] },
+  ],
+  // s: мест, x/y: центр стола в процентах плана, k: форма (r круглый, l длинный)
+  halls: [
+    { id: 'sofa', img: 'img/hall-sofa', n: ['Зал с диванами', 'Divanli zal'], d: ['Мягкие диваны и низкий свет. Удобно компанией до шести человек.', 'Yumshoq divanlar va xira yorug‘lik. Olti kishigacha davraga qulay.'],
+      side: ['Открытая кухня', 'Ochiq oshxona'], tables: [{ id: 1, s: 2, x: 14, y: 30, k: 'r' }, { id: 2, s: 2, x: 34, y: 30, k: 'r' }, { id: 3, s: 4, x: 57, y: 30 }, { id: 4, s: 4, x: 82, y: 30 }, { id: 5, s: 6, x: 24, y: 74, k: 'l' }, { id: 6, s: 6, x: 60, y: 74, k: 'l' }, { id: 7, s: 2, x: 88, y: 74, k: 'r' }] },
+    { id: 'red', img: 'img/hall-red', n: ['Каминный зал', 'Kaminli zal'], d: ['Кресла и тёплый полумрак. Самый тихий зал, для разговора вдвоём или вчетвером.', 'Kreslolar va iliq nimqorong‘ilik. Eng tinch zal, suhbat uchun.'],
+      side: ['Камин', 'Kamin'], tables: [{ id: 11, s: 2, x: 16, y: 32, k: 'r' }, { id: 12, s: 4, x: 44, y: 32 }, { id: 13, s: 4, x: 76, y: 32 }, { id: 14, s: 2, x: 16, y: 75, k: 'r' }, { id: 15, s: 2, x: 42, y: 75, k: 'r' }, { id: 16, s: 4, x: 74, y: 75 }] },
+    { id: 'ver', img: 'img/hall-ver', n: ['Веранда', 'Ayvon'], d: ['Столы под навесом у сада. Есть длинные столы для праздника до десяти человек.', 'Bog‘ yonidagi ayvon stollari. O‘n kishigacha bayram uchun uzun stollar bor.'],
+      side: ['Сад', 'Bog‘'], tables: [{ id: 21, s: 4, x: 15, y: 32 }, { id: 22, s: 4, x: 40, y: 32 }, { id: 23, s: 2, x: 63, y: 32, k: 'r' }, { id: 24, s: 2, x: 85, y: 32, k: 'r' }, { id: 25, s: 10, x: 30, y: 75, k: 'l' }, { id: 26, s: 8, x: 74, y: 75, k: 'l' }] },
+  ],
+};

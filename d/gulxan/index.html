@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GULXAN ресторан на огне</title>
+<meta name="claude:search" content="Демо-сайт вымышленного ресторана GULXAN. При прокрутке стейк и шампуры из настоящих фото поворачиваются в объёме среди пламени, а блюдо разбирается на слои и собирается на тарелке. Есть меню с корзиной, бронь стола по плану зала, доставка и доска заказов для администратора. Тёмный кинематографичный лендинг, русский и узбекский.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт ресторана с меню, заказом и бронью столов">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Oranienbaum&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="3d/steak.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">GULXAN</a>
+  <nav id="nav"><a href="#menu" data-t="n1">Меню</a><a href="#halls" data-t="n2">Залы и бронь</a><a href="#owner" data-t="n3">Для ресторана</a><a href="#contacts" data-t="n4">Контакты</a><a class="btn navbook" href="#halls" data-t="book">Забронировать стол</a></nav>
+  <button id="lang" type="button">UZ</button>
+  <button id="cartb" type="button"><span data-t="cart">Заказ</span> <b id="cartn">0</b></button>
+  <button id="menub" type="button" aria-label="Меню сайта" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<main>
+<section id="top">
+  <div id="film">
+    <div id="stage">
+      <div id="flat" aria-hidden="true"><video src="3d/fireA.mp4" muted loop playsinline autoplay></video><div id="fword"><span>GUL</span><span>XAN</span></div><video class="front" src="3d/fireA.mp4" muted loop playsinline autoplay></video></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div id="load" aria-hidden="true"></div>
+      <div class="act hero" data-at="-1,-1,.12,.19">
+        <h1 data-t="h1">Ресторан, где готовят на живом огне</h1>
+        <div><p data-t="lead">Стейки, шашлык и хлеб с углей. Ташкент, каждый день с 12:00 до полуночи.</p>
+        <p class="row"><a class="btn" href="#halls" data-t="book">Забронировать стол</a><a class="btn ghost" href="#menu" data-t="see">Смотреть меню</a></p></div>
+      </div>
+      <p class="act hint" data-at="-1,-1,.02,.06"><span data-t="hint">Листайте вниз</span></p>
+      <p class="act fxw" data-at="-1,-1,.06,.12"><button id="fx" type="button" hidden><span class="on" data-t="fx1">Включить анимацию</span><span class="off" data-t="fx0">Меньше движения</span></button></p>
+      <div class="act left" data-at=".32,.37,.45,.50">
+        <h2 data-t="a2">Шашлык снимают с углей, когда вы уже за столом</h2>
+        <p data-t="a2p">Три маринада на одном мангале. Шампур от 62&nbsp;000&nbsp;сум.</p>
+      </div>
+      <div class="act top" data-at=".60,.65,.79,.82"><h2 data-t="a3">Из чего собран стейк «Гулхан»</h2></div>
+      <svg id="lines" aria-hidden="true"><line/><line/><line/><line/><line/><line/><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/><circle r="4"/></svg>
+      <ul id="tags">
+        <li><b data-t="g1">Розмарин</b><span data-t="g1d">прогрет над углями</span></li>
+        <li><b data-t="g2">Томаты на ветке</b><span data-t="g2d">две минуты на решётке</span></li>
+        <li><b data-t="g3">Чеснок</b><span data-t="g3d">запечён целиком</span></li>
+        <li><b data-t="g4">Стейк на кости</b><span data-t="g4d">500 г говядины</span></li>
+        <li><b data-t="g5">Грибы</b><span data-t="g5d">печём в золе</span></li>
+        <li><b data-t="g6">Горячая тарелка</b><span data-t="g6d">мясо не остывает</span></li>
+      </ul>
+      <div class="act left end" data-at=".87,.92,2,3">
+        <h2 data-t="a4">Стейк «Гулхан» на двоих</h2>
+        <p class="price" id="heroPrice"></p>
+        <p class="row"><button class="btn" type="button" id="heroAdd" data-t="add">Добавить в заказ</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="band">
+  <div class="head"><h2 data-t="mh">Меню</h2><p data-t="mp">Нажмите на блюдо, чтобы рассмотреть его в объёме.</p></div>
+  <div id="cats" class="scroll" role="group" aria-label="Разделы меню"></div>
+  <ul id="grid"></ul>
+</section>
+
+<section id="kitchen">
+  <img src="img/kitchen.webp" alt="Пламя над сковородой на открытой кухне" loading="lazy"><canvas id="kcv" aria-hidden="true"></canvas><canvas id="kem" class="em" aria-hidden="true"></canvas>
+  <div><h2 data-t="kh">Кухня открыта, огонь видно из зала</h2>
+    <dl><div><dt data-t="k1">Угли</dt><dd data-t="k1d">Разжигаем за два часа до открытия, чтобы жар был ровным.</dd></div>
+    <div><dt data-t="k2">Мясо</dt><dd data-t="k2d">Прожарку называете вы, повар сверяется термометром.</dd></div>
+    <div><dt data-t="k3">Хлеб</dt><dd data-t="k3d">Лепёшки ставим в печь после заказа, это около восьми минут.</dd></div></dl></div>
+</section>
+
+<section id="halls" class="band">
+  <div class="head"><h2 data-t="hh">Выберите зал и стол</h2></div>
+  <div id="hallt" role="group" aria-label="Залы"></div>
+  <figure id="hall"><img id="himg" src="img/hall-sofa.webp" alt=""><canvas id="hcv" aria-hidden="true"></canvas><figcaption id="hcap"></figcaption></figure>
+  <form id="book" novalidate>
+    <div class="pick">
+      <fieldset><legend data-t="b1">День</legend><div id="days" class="scroll"></div></fieldset>
+      <fieldset><legend data-t="b2">Гостей</legend><div class="step"><button type="button" id="gm" aria-label="Меньше гостей">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="Больше гостей">+</button></div></fieldset>
+      <fieldset><legend data-t="b3">Время</legend><div id="times"></div></fieldset>
+    </div>
+    <div class="planw"><p id="planh"></p><div id="plan"></div><p class="key"><i></i><span data-t="k_free">свободен</span><i class="b"></i><span data-t="k_busy">занят или мал</span></p></div>
+    <div class="fin"><p id="bsum" aria-live="polite"></p>
+      <label for="bname" data-t="name">Имя</label><input id="bname" autocomplete="name" maxlength="40">
+      <label for="bphone" data-t="phone">Телефон</label><input id="bphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="90 123 45 67" maxlength="20">
+      <label for="bnote" data-t="note">Пожелания</label><input id="bnote" maxlength="120" data-p="noteP" placeholder="Детский стул, день рождения">
+      <p class="err" id="berr" role="alert"></p><button class="btn" type="submit" data-t="book">Забронировать стол</button></div>
+  </form>
+</section>
+
+<section id="owner" class="band">
+  <div class="head"><h2 data-t="oh">Что видит администратор</h2><p data-t="op">Забронируйте стол или отправьте заказ на этой странице, и карточка появится здесь. Карточки с пометкой «пример» показаны для образца.</p></div>
+  <div id="board"></div>
+</section>
+
+<section id="contacts" class="band">
+  <video id="coal" src="3d/coal.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video><canvas id="cem" class="em" aria-hidden="true"></canvas>
+  <h2 data-t="ch">Приходите на огонь</h2>
+  <dl><div><dt data-t="c1">Адрес</dt><dd data-t="c1d">Ташкент, ул. Примерная, 12</dd></div><div><dt data-t="c2">Часы</dt><dd data-t="c2d">Каждый день, 12:00–24:00. Кухня до 23:00</dd></div><div><dt data-t="phone">Телефон</dt><dd>+998 00 555 01 01</dd></div></dl>
+  <a class="btn" href="#halls" data-t="book">Забронировать стол</a>
+</section>
+</main>
+<footer>
+  <p><b data-t="f1">Демо-проект TAB studio.</b> <span data-t="f2">Ресторан, адрес, меню и цены вымышлены. Заказы и брони никуда не отправляются и хранятся только в вашем браузере.</span></p>
+  <details><summary data-t="f3">Авторы фото и видео</summary><p id="credits"></p></details>
+</footer>
+
+<dialog id="dish"><button class="x" type="button" data-close aria-label="Закрыть">×</button><div class="view"><img id="dimg" alt=""><canvas id="dcv" aria-hidden="true"></canvas></div><div id="dbody"></div></dialog>
+<dialog id="cart"><button class="x" type="button" data-close aria-label="Закрыть">×</button><div id="cbody"></div></dialog>
+<div id="curtain" aria-hidden="true"><video src="3d/fireB.mp4" muted loop playsinline preload="auto"></video></div>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="uz.js"></script>
+<script src="motion.js"></script>
+<script src="depth.js"></script>
+<script src="app.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Lojuvard, бутик-отель</title>
+<meta name="claude:search" content="Демо-сайт вымышленного бутик-отеля Lojuvard в старом городе Самарканда. Камера пролетает сквозь изразцовую арку, снимки сменяются объёмными плитками, которые переворачиваются волной. Гость выбирает комнату, собирает программу дня, отмечает даты и свою дверь на плане двора. Светлый лендинг гостиницы с бирюзой и лазурью на русском, узбекском и английском.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт бутик-отеля с онлайн-бронированием">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500..700&family=Golos+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .23 .2 .12 .5 0C.8 .12 1 .23 1 .4V1Z"/></clipPath></svg>
+<header id="bar">
+  <a class="logo" href="#top">Lojuvard</a><span id="demo" data-t="demo">Демо-проект</span>
+  <nav><a href="#rooms" data-t="n1">Комнаты</a><a href="#house" data-t="n2">Двор</a><a href="#day" data-t="n3">Ваш день</a><a href="#book" data-t="n4">Бронь</a></nav>
+  <div id="langs" role="group" aria-label="Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="en">EN</button></div>
+  <a class="btn" href="#book" data-t="cta">Выбрать даты</a>
+  <button type="button" id="burger" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div id="menu" hidden><a href="#rooms" data-t="n1">Комнаты</a><a href="#house" data-t="n2">Двор</a><a href="#day" data-t="n3">Ваш день</a><a href="#book" data-t="n4">Бронь</a></div>
+<main>
+<section id="top">
+  <div id="stage">
+    <div id="flat" aria-hidden="true"></div>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <div id="caps"><div class="cap on"><h1>Lojuvard</h1><p>Бутик-отель на двенадцать комнат в старом городе Самарканда</p></div></div>
+    <div id="dots" role="group"></div>
+    <button type="button" id="motion" data-t="motion" hidden>Включить анимацию</button>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="view"><div id="roomFlat"></div><canvas id="room" aria-hidden="true"></canvas><div id="shots"></div></div>
+  <div class="pick">
+    <h2 data-t="roomsH">Четыре характера, двенадцать комнат</h2>
+    <div id="tabs" role="radiogroup"></div>
+    <div id="roomInfo" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="frieze" aria-hidden="true"></div>
+<section id="house">
+  <div class="head"><h2 data-t="houseH">Жизнь вокруг двора</h2>
+    <div class="arrows"><button type="button" id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div id="reel" tabindex="0"></div>
+</section>
+
+<section id="day">
+  <div class="head"><h2 data-t="dayH">Соберите свой день</h2><p data-t="dayP"></p></div>
+  <div id="parts"></div>
+  <div id="daySum"><p id="dayText" aria-live="polite"></p><b id="dayCost"></b><a class="btn" href="#book" data-t="addDay">Добавить к брони</a></div>
+</section>
+
+<div class="frieze" aria-hidden="true"></div>
+<section id="book">
+  <h2 data-t="bookH">Когда вас ждать?</h2>
+  <form id="form" novalidate>
+    <div id="cal"></div>
+    <div id="planBox"><h3 data-t="planH">Ваша дверь во дворе</h3><div id="plan"></div><p id="legend"></p></div>
+    <aside id="sum">
+      <div id="sumBody" aria-live="polite"></div>
+      <div class="row"><span data-t="guests">Гостей</span><div class="step"><button type="button" id="gm" aria-label="−">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="+">+</button></div></div>
+      <label for="name"><span data-t="name">Имя</span><input id="name" autocomplete="name"></label>
+      <label for="phone"><span data-t="phone">Телефон</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      <p id="err" role="alert"></p>
+      <button class="btn big" data-t="send">Отправить заявку</button>
+      <small data-t="note"></small>
+    </aside>
+    <div id="done" hidden tabindex="-1"></div>
+  </form>
+</section>
+</main>
+<footer>
+  <a class="huge" href="#top">Lojuvard</a>
+  <div class="cols"><p data-t="foot"></p><p id="contacts"></p><p><span data-t="made">Сайт сделала</span> <b>TAB studio</b><br><a href="#top" data-t="up">Вернуться к арке</a></p></div>
+  <details><summary data-t="credits">Авторы фотографий</summary><p>Pexels: AXP Photography, Mounir El Barji, yassir draka, Maria Orlova, mographe, Taryn Elliott, Olivia Wilson, Arthousestudio, Artem Korolev, Valeriya, Art Boss. Unsplash: Maria Orlova, Hao Wu, Alexander Psiuk, Alexander Gluschenko, Toa Heftiba, Hans-Jürgen Weinhardt.</p></details>
+</footer>
+<script src="config.js"></script>
+<script src="text.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>

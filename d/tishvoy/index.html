@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tishvoy, детская стоматология</title>
+<meta name="claude:search" content="Демо-сайт вымышленной детской стоматологии Tishvoy в Ташкенте. Жёлтый шарик летит по странице и показывает первый визит ребёнка, можно почистить шоколадный зуб щёткой, посмотреть зубы по возрасту, цены и записаться. Яркий, светлый, на русском и узбекском. Pediatric dentist landing page, bolalar stomatologiyasi.">
+<link rel="preload" href="img/girl.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="#home" aria-label="Tishvoy"><img src="img/by.webp" alt="" width="26" height="32">Tishvoy</a>
+  <nav id="menu">
+    <a href="#visit" data-t="n1">Первый визит</a><a href="#brush" data-t="n2">Почисти зуб</a><a href="#age" data-t="n3">Зубы по возрасту</a><a href="#price" data-t="n4">Цены</a><a href="#team" data-t="n5">Врачи</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Til / Язык"><button id="ru" aria-pressed="true">Рус</button><button id="uz" aria-pressed="false">O‘zb</button></div>
+  <a class="btn small" href="#book" data-t="cta">Записаться</a>
+  <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i></i><i></i></button>
+</header>
+
+<main>
+<section id="stage" aria-label="Tishvoy">
+ <span class="mark" id="home"></span><span class="mark" id="visit"></span>
+ <div class="pin">
+  <div class="L hero" style="--c:#4db4f4">
+    <div class="word" aria-hidden="true">Tishvoy</div>
+    <img class="girl" src="img/girl.webp" width="590" height="1190" alt="Улыбающаяся девочка в жёлтом платье">
+    <div class="claim">
+      <h1 data-t="h1">Детская стоматология, куда хочется вернуться</h1>
+      <p data-t="h1p">Лечим зубы детям от первого зубика до 14 лет. Сначала знакомимся, потом лечим.</p>
+      <div class="row"><a class="btn" href="#book" data-t="cta2">Записать ребёнка</a><a class="lnk" href="#visit" data-t="see">Первый визит</a></div>
+      <button id="motion" hidden data-t="mo">Включить анимацию</button>
+    </div>
+    <i class="perch p0"></i>
+  </div>
+  <div class="L" style="--c:#ffc4d6">
+    <figure class="ph"><img src="img/c1.webp" alt="Девочка обнимает вязаного зайца в кабинете"></figure>
+    <div class="tx"><h2 data-t="s1">Сначала просто знакомимся</h2><p data-t="s1p">Ребёнок осматривает кабинет, выбирает игрушку и рассказывает, как её зовут. К креслу идём, когда он сам готов.</p></div>
+    <i class="perch p1"></i>
+  </div>
+  <div class="L flip" style="--c:#a9e6cd">
+    <figure class="ph"><img src="img/c2.webp" alt="Вязаный заяц в медицинской маске"></figure>
+    <div class="tx"><h2 data-t="s2">Первым лечится заяц</h2><p data-t="s2p">Врач показывает зеркальце и щётку на зайце. Ребёнок видит каждый предмет заранее, и сюрпризов не остаётся.</p></div>
+    <i class="perch p2"></i>
+  </div>
+  <div class="L" style="--c:#cfc6ff">
+    <figure class="ph"><img src="img/c3.webp" alt="Девочка улыбается в стоматологическом кресле"></figure>
+    <div class="tx"><h2 data-t="s3">Считаем зубы вслух</h2><p data-t="s3p">Осмотр занимает около десяти минут. Поднятая рука значит «стоп», и врач сразу останавливается.</p></div>
+    <i class="perch p3"></i>
+  </div>
+  <div class="L flip" style="--c:#ff8f7d">
+    <figure class="ph"><img src="img/c4.webp" alt="Девочка смеётся и держит жёлтый шарик"></figure>
+    <div class="tx"><h2 data-t="s4">Домой с шариком</h2><p data-t="s4p">Ребёнок уходит с шариком, а вы с планом: что лечить сейчас, что подождёт и сколько это стоит.</p><a class="btn" href="#book" data-t="cta3">Записаться на знакомство</a></div>
+    <i class="perch p4"></i>
+  </div>
+  <svg id="ropes" aria-hidden="true"></svg>
+  <div id="free"></div>
+  <img id="Y" src="img/by.webp" alt="" width="749" height="922">
+  <div id="dots" role="group" aria-label="Шаги визита"></div>
+ </div>
+</section>
+
+<section id="brush">
+ <div class="pin">
+  <div class="tx">
+    <h2 data-t="b1">Зуб объелся шоколада. Почистите его!</h2>
+    <p data-t="b1p">Водите щёткой по зубу мышкой или пальцем. Дайте попробовать ребёнку: так он поймёт, зачем чистить зубы.</p>
+    <div class="meter"><b id="pct">0%</b><span><i id="bar"></i></span></div>
+    <div class="row"><button class="btn" id="auto" data-t="b2">Почистить за меня</button><button class="lnk" id="again" data-t="b3">Заново</button></div>
+    <p id="won" role="status"></p>
+  </div>
+  <div class="tooth"><canvas id="cv" width="1060" height="1200" role="img" aria-label="Зуб в шоколаде"></canvas><img id="tb" src="img/brush.webp" alt="" draggable="false"></div>
+ </div>
+</section>
+
+<section id="age" class="band">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="a1">Сколько лет ребёнку?</h2>
+      <p class="lead" data-t="a1p">Передвиньте шарик и посмотрите, какие зубы обычно уже выросли и что важно сейчас.</p>
+      <div class="slide"><output id="ageOut" for="ageIn"></output><input id="ageIn" type="range" min="0" max="14" value="6" aria-label="Возраст, лет"></div>
+      <div id="ageTxt" aria-live="polite"></div>
+    </div>
+    <div class="mouth"><div id="teeth"></div><div class="cnt"><p><b id="nMilk"></b><span data-t="a2">молочных</span></p><p><b id="nPerm"></b><span data-t="a3">постоянных</span></p></div></div>
+  </div>
+  <p class="wrap note" data-t="a4">Сроки средние, у каждого ребёнка свой темп: сдвиг на полгода-год чаще всего нормален.</p>
+</section>
+
+<section id="price" class="band">
+  <img class="deco" loading="lazy" src="img/br.webp" alt="" style="right:7vw;top:50px"><img class="deco" loading="lazy" src="img/bw.webp" alt="" style="right:calc(7vw + 8%);top:104px;animation-delay:-3s;scale:.7">
+  <div class="wrap">
+    <h2 data-t="p1">Цены известны до лечения</h2>
+    <p class="lead" data-t="p1p">Нажмите на услугу, и она сразу попадёт в запись.</p>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="care" class="band">
+  <div class="wrap">
+    <h2 data-t="c0">Пока ребёнок играет, вы спокойны</h2>
+    <div class="cards">
+      <figure><img loading="lazy" src="img/mom.webp" alt="Мама держит на руках малышку"><figcaption><h3 data-t="c1">Вы рядом</h3><p data-t="c1p">Родитель сидит возле кресла весь приём и может держать ребёнка за руку.</p></figcaption></figure>
+      <figure><img loading="lazy" src="img/room.webp" alt="Комната ожидания с игрушками и креслами"><figcaption><h3 data-t="c2">Ждать не скучно</h3><p data-t="c2p">Есть игровая с книгами и машинками. Приходите за 15 минут, чтобы успеть освоиться.</p></figcaption></figure>
+      <figure><img loading="lazy" src="img/boy.webp" alt="Мальчик в синей пижаме чистит зубы"><figcaption><h3 data-t="c3">Учим чистить</h3><p data-t="c3p">На каждой чистке показываем движения щёткой и помогаем подобрать пасту по возрасту.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="band">
+  <img class="deco" loading="lazy" src="img/bb.webp" alt="" style="right:8vw;top:36px;animation-delay:-2s">
+  <div class="wrap">
+    <h2 data-t="t0">К кому вы попадёте</h2>
+    <div class="docs">
+      <article><img loading="lazy" src="img/d1.webp" alt="Врач в синей форме и маске показывает большой палец"><h3 data-t="t1">Мадина Юсупова</h3><p data-t="t1p">Детский стоматолог. Ведёт первые визиты и малышей до 6 лет.</p></article>
+      <article><img loading="lazy" src="img/d2.webp" alt="Врач в зелёной форме, очках и маске"><h3 data-t="t2">Тимур Алиев</h3><p data-t="t2p">Детский хирург-стоматолог. Удаляет молочные зубы и объясняет всё по шагам.</p></article>
+      <article><img loading="lazy" src="img/d3.webp" alt="Врач в белом халате и маске"><h3 data-t="t3">Севара Рахимова</h3><p data-t="t3p">Гигиенист. Чистит зубы, наносит фтор и учит держать щётку.</p></article>
+    </div>
+    <h2 data-t="f0" class="fq">О чём спрашивают родители</h2>
+    <div class="faq">
+      <details open><summary data-t="f1">Когда приводить ребёнка в первый раз?</summary><p data-t="f1p">Когда появился первый зуб, но не позже первого дня рождения. Дальше осмотр раз в полгода.</p></details>
+      <details><summary data-t="f2">Зачем лечить молочные зубы, если они выпадут?</summary><p data-t="f2p">Кариес болит и в молочном зубе, а воспаление может задеть зачаток постоянного. Кроме того, молочный зуб держит место для следующего.</p></details>
+      <details><summary data-t="f3">А если он не откроет рот?</summary><p data-t="f3p">Так бывает. Мы не держим и не заставляем: знакомимся, играем и назначаем короткий повторный визит.</p></details>
+      <details><summary data-t="f4">Как подготовить ребёнка дома?</summary><p data-t="f4p">Скажите, что врач посчитает зубы. Не обещайте «не будет больно» и не пугайте уколом: ребёнок запомнит именно эти слова.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="band">
+  <div class="wrap two">
+    <form id="form" novalidate>
+      <h2 data-t="k0">Записать ребёнка</h2>
+      <div class="pair"><label><span data-t="k1">Как зовут ребёнка</span><input id="kid" autocomplete="off" maxlength="30"></label>
+      <label><span data-t="k2">Возраст</span><select id="kidAge"></select></label></div>
+      <label><span data-t="k3">Что нужно</span><select id="svc"></select></label>
+      <fieldset><legend data-t="k4">День</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend data-t="k5">Время</legend><div class="chips" id="times"></div></fieldset>
+      <label><span data-t="k6">Телефон родителя</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 000 00 00"></label>
+      <p id="err" role="alert"></p>
+      <button class="btn big" data-t="k7">Записаться</button>
+      <p class="note" data-t="k8">Это демо: заявка никуда не отправляется.</p>
+    </form>
+    <div class="tick"><div id="ticket"><img src="img/by.webp" alt="" width="749" height="922"><div class="card"><p data-t="k9">Билет в Tishvoy</p><b id="tName"></b><dl id="tInfo"></dl><p id="tEnd"></p></div></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fw" aria-hidden="true">Tishvoy</p>
+    <div class="cols">
+      <p><b data-t="z1">Ташкент, улица для примера, 7</b><span data-t="z2">Каждый день, кроме воскресенья, 9:00–19:00</span></p>
+      <p><b>+998 00 000 00 00</b><span data-t="z3">Номер для примера</span></p>
+      <p><b>TAB studio</b><span data-t="z4">Демо-проект. Клиника, врачи и цены вымышлены. Люди на фото: модели, не врачи и не пациенты клиники.</span></p>
+    </div>
+    <p class="note" data-t="z5">Фото: Pexels. Зуб, шоколад и щётка: 3D-графика TAB studio.</p>
+  </div>
+</footer>
+<div id="wipe" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="cells.js"></script>
+<script src="app.js"></script>
+<script src="../pack.js"></script>
+<script src="brush.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>QIRQ барбершоп</title>
+<meta name="claude:search" content="Демо-сайт вымышленного барбершопа QIRQ. Фотографии мужчин и инструмента двигаются при прокрутке: машинка летит через экран и ложится в кадр, а вместе со стрижкой меняется цвет экрана. Есть онлайн-запись с расчётом длительности и живой показ Telegram-бота с телефоном администратора. Стрижки листаются прокруткой, разделы сменяются проездом машинки. Тёмный кинематографичный лендинг, русский и узбекский.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демо-проект: сайт барбершопа с онлайн-записью и Telegram-ботом">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Анимации выключены в системе: сайт спокойный, но посетитель может включить движение сам
+(() => { let m; try { m = localStorage.getItem('qirq-motion'); } catch {} const c = document.documentElement.classList; c.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches && m !== 'on') c.add('calm'); })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load" aria-hidden="true"><i></i></div>
+<header>
+  <a class="logo" href="#top">QIRQ</a><span class="demo" data-t="demo">Демо-проект</span>
+  <nav><a href="#cuts" data-t="n1">Стрижки</a><a href="#prices" data-t="n2">Цены</a><a href="#book" data-t="n3">Запись</a><a href="#owner" data-t="n4">Для владельца</a></nav>
+  <button id="lang" type="button" aria-label="O‘zbekcha">UZ</button>
+  <a class="btn" href="#book" data-t="cta">Записаться</a>
+  <button id="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  <i id="bar" aria-hidden="true"></i>
+</header>
+<main>
+<section id="top" class="film">
+  <div class="stage">
+    <img id="shop" src="img/shop.webp" alt="">
+    <div id="beam"></div>
+    <div id="word" aria-hidden="true"><span>Q</span><span>I</span><span>R</span><span>Q</span></div>
+    <img id="man" src="img/man.webp" alt="Мужчина с короткой стрижкой в кресле, рядом рука мастера с машинкой" fetchpriority="high">
+    <div id="glow"></div>
+    <img class="tool" id="brush" src="img/brush.webp" alt=""><img class="tool" id="scissors" src="img/scissors.webp" alt=""><img class="tool" id="razor" src="img/razor.webp" alt=""><div class="tool" id="clipper"><img src="img/clipper.webp" alt=""><i></i></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1 data-t="h1">Qirq по-узбекски значит «стриги»</h1>
+      <div><p data-t="lead">Барбершоп в Ташкенте. Каждый день с&nbsp;10:00 до 22:00.</p>
+      <a class="btn big" href="#book" data-t="cta">Записаться</a></div>
+    </div>
+    <div class="parts">
+      <h2 data-t="p0">Инструмент чистый до того, как вы сели</h2>
+      <dl>
+        <div><dt data-t="p1">Машинка</dt><dd data-t="p1d">Нож снимаем и дезинфицируем после каждого клиента</dd></div>
+        <div><dt data-t="p2">Ножницы и бритва</dt><dd data-t="p2d">Стерилизуем. Лезвие в бритве новое каждый раз</dd></div>
+        <div><dt data-t="p3">Щётка и накидка</dt><dd data-t="p3d">Свежие для каждого, меняем при вас</dd></div>
+      </dl>
+    </div>
+    <button type="button" id="motion" hidden></button>
+    <div id="dim"></div>
+  </div>
+</section>
+
+<section id="cuts">
+  <div class="cutstage">
+    <div class="wall" id="wall"></div>
+    <div id="heads"></div>
+    <div class="cutinfo"><h2 id="cutname"></h2><p id="cutdesc"></p><a class="btn" id="cutgo" href="#book"></a></div>
+    <div class="cards" id="cards" role="group" aria-label="Стрижки"></div>
+    <div id="cutdim"></div>
+  </div>
+</section>
+
+<section id="prices" class="band">
+  <h2 data-t="pricesH">Цена не меняется в кресле</h2>
+  <ul id="plist" class="seq"></ul>
+  <p class="note" data-t="priceN">Цены и мастера вымышлены: это демонстрация.</p>
+</section>
+
+<section id="book" class="band">
+  <div id="room" aria-hidden="true"><i></i></div>
+  <h2 data-t="bookH">Запись считает время под вас</h2>
+  <form id="form" novalidate>
+    <div class="steps">
+      <fieldset><legend data-t="f1">Что делаем</legend><div class="opts" id="o-service"></div></fieldset>
+      <fieldset><legend data-t="f2">Мастер</legend><div class="opts" id="o-barber"></div></fieldset>
+      <fieldset id="fs-len"><legend data-t="f3">Волосы сейчас</legend><div class="opts" id="o-len"></div></fieldset>
+      <label class="check"><input type="checkbox" id="isnew" checked><span data-t="f4">Я у вас впервые</span></label>
+      <fieldset><legend data-t="f5">День</legend><div class="days" id="o-day"></div></fieldset>
+      <fieldset><legend data-t="f6">Время</legend><div class="times" id="o-time"></div></fieldset>
+    </div>
+    <aside>
+      <div id="sum" aria-live="polite"></div>
+      <div id="fields">
+        <label for="fname" data-t="f7">Имя</label><input id="fname" name="name" autocomplete="name" maxlength="40">
+        <label for="fphone" data-t="f8">Телефон</label><input id="fphone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="90 123 45 67" maxlength="20">
+        <p id="err" role="alert"></p>
+        <button class="btn big" type="submit" data-t="cta">Записаться</button>
+      </div>
+    </aside>
+  </form>
+</section>
+
+<section id="owner" class="band">
+  <h2 data-t="ownH">А это видит владелец</h2>
+  <p class="sub" data-t="ownP">Сайт и Telegram-бот пишут в одно расписание. Запишитесь с телефона клиента, и администратор сразу получит уведомление.</p>
+  <div class="day"><button type="button" id="dprev" aria-label="Предыдущий день">‹</button><b id="dlabel"></b><button type="button" id="dnext" aria-label="Следующий день">›</button></div>
+  <div id="grid"></div>
+  <p class="key"><span><i></i><span data-t="k1">занято</span></span><span><i class="w"></i><span data-t="k2">краска действует, мастер свободен</span></span><span><i class="n"></i><span data-t="k3">ваша запись</span></span></p>
+  <div class="phones">
+    <figure><figcaption data-t="ph1">Телефон клиента</figcaption>
+      <div class="phone"><div class="bar"><b>QIRQ</b><span data-t="bot">бот</span></div><div class="chat" id="chat" tabindex="0"></div>
+      <form class="say" id="say"><input id="saytext" aria-label="Сообщение" autocomplete="off" data-p="msg" placeholder="Сообщение"><button aria-label="Отправить">➤</button></form></div>
+      <button type="button" class="ghost" id="remind" data-t="rem">Показать напоминание за 2 часа</button></figure>
+    <figure><figcaption data-t="ph2">Телефон администратора</figcaption>
+      <div class="phone"><div class="bar"><b data-t="adm">QIRQ, записи</b><span data-t="bot">бот</span></div><div class="chat" id="admin" tabindex="0"></div></div></figure>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="end" aria-hidden="true"><b>QIRQ</b><img src="img/clipper.webp" alt="" loading="lazy"></div>
+  <p><span id="addr"></span><br><span id="tel"></span><br>10:00–22:00</p>
+  <p class="note"><span data-t="foot">Демо-проект. Барбершоп, мастера, цены, адрес и телефон вымышлены.</span> <span data-t="photo">Фотографии с Pexels: люди на них не клиенты и не мастера.</span> <span id="studio"></span></p>
+</footer>
+<img id="peek" src="img/clipper.webp" alt="" aria-hidden="true" loading="lazy">
+<div id="curtain" aria-hidden="true"><i></i><img src="img/clipper.webp" alt=""><b></b></div>
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="flow.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
